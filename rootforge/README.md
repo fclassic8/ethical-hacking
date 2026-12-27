@@ -1,5 +1,23 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Supabase and authentication foundation
+
+The backend foundation is prepared but not connected to a live Supabase project yet.
+
+1. Create a Supabase project.
+2. Copy `NEXT_PUBLIC_SUPABASE_URL` and a publishable/anon key into `.env.local`.
+3. Run `supabase/migrations/202612270001_rootforge_core.sql` in the Supabase SQL Editor.
+4. Use the Supabase dashboard's Authentication settings to configure email sign-in and confirmation URLs.
+5. Add the first administrator directly in SQL after an account has registered:
+
+```sql
+update public.profiles
+set role = 'admin'
+where id = 'replace-with-the-auth-users-uuid';
+```
+
+The migration creates student, instructor, and admin roles, course/module/lesson records, enrollments, and lesson progress. Row Level Security is enabled. New accounts are students by default; administrators must be assigned explicitly rather than through browser code.
+
 ## Getting Started
 
 First, run the development server:
