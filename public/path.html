@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07101f">
+  <meta name="description" content="HACKER C structured cybersecurity course interface.">
+  <title>Course — HACKER C</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="path.css">
+  <link rel="stylesheet" href="course.css">
+  <script src="course-data.js" defer></script>
+  <script src="path.js" defer></script>
+  <script src="auth.js" defer></script>
+</head>
+<body class="course-app">
+  <div class="course-shell" id="course-shell">
+    <header class="course-topbar">
+      <button class="course-back" id="course-back" type="button" aria-label="Go back">←</button>
+      <h1 id="course-title">Course</h1>
+      <div class="course-progress-ring" id="course-progress-ring"><span id="course-progress-percent">0%</span></div>
+    </header>
+
+    <nav class="course-tabs" aria-label="Course sections">
+      <button class="course-tab active" type="button" data-tab="index">Index</button>
+      <button class="course-tab" type="button" data-tab="description">Description</button>
+    </nav>
+
+    <main class="course-index" id="course-index" aria-label="Course index">
+      <div class="course-lesson-list" id="course-lesson-list"></div>
+      <button class="course-special-card test-card" id="course-test" type="button">
+        <span class="special-card-icon">✓</span>
+        <span><b>8. Test</b><small><i>◷</i> Complete all lessons to unlock</small></span>
+      </button>
+      <button class="course-special-card certificate-card" id="course-certificate" type="button">
+        <span class="special-card-icon">★</span>
+        <span><b>Certificate</b><small>Complete the course to unlock</small></span>
+      </button>
+    </main>
+
+    <main class="course-description" id="course-description" hidden>
+      <div class="description-hero">
+        <span class="description-kicker">HACKER C COURSE</span>
+        <h2 id="description-title">Course description</h2>
+        <p id="description-copy">Course details will appear here.</p>
+      </div>
+      <div class="description-meta">
+        <div><span>LEVEL</span><b id="description-level">ALL LEVELS</b></div>
+        <div><span>LESSONS</span><b id="description-count">0</b></div>
+        <div><span>FORMAT</span><b>SELF-PACED</b></div>
+      </div>
+    </main>
+  </div>
+
+  <section class="lesson-reader" id="lesson-reader" hidden>
+    <header class="lesson-reader-top">
+      <button class="lesson-reader-close" id="lesson-reader-close" type="button" aria-label="Close lesson">×</button>
+      <div class="lesson-progress-track"><span id="lesson-progress-fill"></span></div>
+    </header>
+    <div class="lesson-reader-content" id="lesson-reader-content"></div>
+    <footer class="lesson-reader-footer">
+      <button class="lesson-next-button" id="lesson-next" type="button">Next <span>→</span></button>
+    </footer>
+  </section>
+
+  <section class="quiz-overlay" id="quiz-overlay" hidden>
+    <header class="quiz-overlay-top">
+      <button class="quiz-close" id="quiz-close" type="button" aria-label="Close quiz">×</button>
+      <div class="lesson-progress-track"><span id="quiz-progress-fill"></span></div>
+    </header>
+    <div class="quiz-overlay-content" id="quiz-overlay-content"></div>
+  </section>
+</body>
+</html>
